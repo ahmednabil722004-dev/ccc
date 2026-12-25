@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Case Presentation</title>
+<meta name="claude:search" content="An animated liquid-glass slide deck for a dental clinical case presentation. Framed patient portrait, photos, callouts and step-by-step treatment stories play as a timed sequence, with shared elements gliding between slides. Arrow keys or clicks move through 32 slides. Also called a case presentation deck or dental case study.">
+<style>@font-face{font-family:"Instrument Serif";src:url(fonts/is.woff2) format("woff2");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(fonts/isi.woff2) format("woff2");font-style:italic;font-weight:400;font-display:block}
+@font-face{font-family:"Inter Tight";src:url(fonts/it.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--tx:#F4EFE6;--mu:rgba(244,239,230,.62);--co:#FF7A66;--bg:#040b09}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;color:var(--tx);font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#061310;isolation:isolate}
+
+/* atmosphere */
+.glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none}
+.g1{left:-220px;top:-300px;width:1000px;height:1000px;background:#14705f;opacity:.55;animation:d1 52s ease-in-out infinite alternate}
+.g2{right:-300px;bottom:-380px;width:1100px;height:1100px;background:#ff6a55;opacity:.20;animation:d2 64s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(380px,260px) scale(1.25)}}
+@keyframes d2{to{transform:translate(-420px,-200px) scale(1.15)}}
+.amb{position:absolute;inset:-6%;opacity:0;pointer-events:none}
+.amb img{width:100%;height:100%;object-fit:cover;display:block;animation:ad 46s ease-in-out infinite alternate}
+@keyframes ad{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.22) translate(-2.5%,-1.5%)}}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 42%,transparent 48%,rgba(0,0,0,.6) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* slides */
+.sl{position:absolute;inset:0;display:none}
+.sl>div{position:absolute}
+.t{white-space:normal}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.sans{font-family:"Inter Tight",system-ui,sans-serif}
+.ln{display:block;overflow:hidden;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+.ln .in{display:block;transform-origin:0 100%}
+.t i.fg{font-family:"Instrument Serif",serif;color:var(--co);font-size:1.18em;margin-right:.7em;font-style:italic}
+
+/* liquid glass */
+.gl{background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 52%,rgba(255,255,255,.1));
+ -webkit-backdrop-filter:blur(30px) saturate(1.8) brightness(1.06);backdrop-filter:blur(30px) saturate(1.8) brightness(1.06);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 30px rgba(255,255,255,.035),0 40px 90px -28px rgba(0,0,0,.65),0 3px 10px rgba(0,0,0,.28)}
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(560px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.17),transparent 46%)}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.06) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.gl.thin{background:linear-gradient(140deg,rgba(255,255,255,.1),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.gl.lens{background:linear-gradient(150deg,rgba(255,122,102,.62),rgba(255,122,102,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 18px rgba(255,160,140,.18),0 10px 34px -6px rgba(255,100,80,.5)}
+.glint{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.glint i{position:absolute;top:-30%;bottom:-30%;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-16deg);opacity:0}
+.ph .pic{position:absolute;overflow:hidden;background:#0a1512}
+.ph .pic .z{position:absolute;inset:0}
+.ph .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+
+/* marks */
+.rl{background:rgba(244,239,230,.26);transform-origin:0 50%}
+.ld{height:2px;transform-origin:0 50%}
+.ld i{display:block;width:100%;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#FF7A66,rgba(255,235,225,.85));box-shadow:0 0 12px rgba(255,122,102,.55)}
+.dt .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px) brightness(1.15);backdrop-filter:blur(6px) brightness(1.15);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 6px 18px rgba(0,0,0,.35)}
+.dt .core{position:absolute;left:50%;top:50%;width:34%;height:34%;margin:-17% 0 0 -17%;border-radius:50%;background:var(--co);box-shadow:0 0 16px 2px rgba(255,122,102,.9)}
+.dt .rip{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,140,120,.9);opacity:0}
+
+/* hud */
+#hud{position:fixed;right:18px;bottom:16px;display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:999px;background:rgba(20,34,30,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);opacity:0;transition:opacity .4s;z-index:20;font:500 13px "Inter Tight",system-ui}
+#hud.on{opacity:1}
+#hud button{all:unset;cursor:pointer;color:#F4EFE6;padding:6px 10px;border-radius:999px;line-height:1}
+#hud button:hover,#hud button:focus-visible{background:rgba(255,255,255,.16)}
+#pg{color:rgba(244,239,230,.7);padding:0 6px;min-width:56px;text-align:center}
+#notes{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);max-width:min(900px,90vw);padding:14px 22px;border-radius:20px;background:rgba(20,34,30,.7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);font:400 16px/1.45 "Inter Tight",system-ui;color:#F4EFE6;display:none;z-index:20}
+#notes.on{display:block}
+</style></head><body>
+<div id="stage"><div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="grain"></div></div>
+<div id="hud"><button id="prev" aria-label="Previous">&#8249;</button><span id="pg">1 / 32</span><button id="next" aria-label="Next">&#8250;</button><button id="rep" title="Replay slide (R)">Replay</button><button id="nt" title="Speaker notes (N)">Notes</button><button id="fs" title="Fullscreen (F)">Full</button></div>
+<div id="notes"></div>
+<script>const SIZES={"pre_perio": [669, 316], "post_perio": [668, 313], "post_perio_front": [828, 1119], "pre_oper": [1280, 960], "pre_open": [960, 1280], "pre_front": [960, 1280], "pre_fix2": [878, 1280], "pre_side": [1280, 960], "xr_pre1": [960, 1280], "xr_pre2": [960, 1280], "face_pre": [960, 1280], "op_c1": [960, 1280], "op_c2a": [960, 1280], "op_c2b": [960, 1280], "imp_primary": [960, 1280], "imp_second": [960, 1280], "imp_wax": [960, 1280], "prep_front": [960, 1280], "prep_occl": [960, 1280], "try_front": [1280, 960], "try_face": [1024, 1280], "try_side": [960, 1280], "try_mirror": [960, 1280], "post_c1": [1280, 960], "post_c2a": [1280, 960], "post_c2b": [960, 1280], "xr_pre_cem": [1280, 960], "xr_post_cem": [960, 1280], "post_front": [1280, 960], "post_occl": [1050, 1400], "face_post": [1050, 1400], "post_side": [960, 1280], "post_mirror": [960, 1280]};
+/* ───────── engine ───────── */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, T=RM?0.001:1;
+const EO='cubic-bezier(.16,1,.3,1)', EI='cubic-bezier(.64,0,.78,0)', EIO='cubic-bezier(.76,0,.24,1)', SPR='cubic-bezier(.34,1.5,.64,1)', WIPE='cubic-bezier(.77,0,.18,1)';
+const TXc='#F4EFE6', MUc='rgba(244,239,230,.62)', MIDc='rgba(244,239,230,.82)', LOc='rgba(244,239,230,.36)', COc='#FF7A66';
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+const mkA=(el,kf,dur,delay,ease,fill='both')=>el.animate(kf,{duration:Math.max(1,dur*T),delay:delay*T,easing:ease,fill});
+const hold=a=>{a.pause();a.currentTime=0;return a};
+
+function box(cls,x,y,w,h){const d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(w!=null)d.style.width=w+'px';if(h!=null)d.style.height=h+'px';return d}
+const HID={l:'inset(0 100% 0 0 round R)',r:'inset(0 0 0 100% round R)',u:'inset(100% 0 0 0 round R)',d:'inset(0 0 100% 0 round R)'};
+const SHOW='inset(0 0 0 0 round R)';
+const ROT=r=>s=>s.replace(/R/g,r+'px');
+
+/* ── element builders: each returns {el, at, spec, sig, enter(base), exit(delay), kb?} ── */
+const B={};
+
+B.text=o=>{
+  const d=box('t '+(o.ff==='serif'?'serif':'sans'),o.x,o.y,o.w);
+  const s=d.style; s.fontSize=o.size+'px'; s.lineHeight=o.lh??1.18; s.color=o.col||TXc; s.textAlign=o.al||'left';
+  if(o.it)s.fontStyle='italic'; if(o.wt)s.fontWeight=o.wt; if(o.nw)s.whiteSpace='nowrap';
+  const lines=o.t.split('|');
+  if(o.fx==='mask') d.innerHTML=lines.map(l=>`<span class="ln"><span class="in">${l}</span></span>`).join('');
+  else d.innerHTML=lines.join('<br>');
+  const at=o.at||0;
+  return {el:d,at,spec:{x:o.x,y:o.y,w:o.w,col:o.col||TXc},sig:'t:'+o.t,
+   enter(base){
+     if(o.fx==='mask'){
+       return [...d.querySelectorAll('.in')].map((n,i)=>hold(mkA(n,[{transform:'translateY(112%) rotate(2.5deg)'},{transform:'none'}],1150,base+at+i*120,EO)));
+     }
+     if(o.fx==='fade') return [hold(mkA(d,[{opacity:0},{opacity:1}],700,base+at,'ease-out'))];
+     return [hold(mkA(d,[{opacity:0,transform:'translateY(30px)',filter:'blur(9px)'},{opacity:1,transform:'none',filter:'blur(0)'}],1000,base+at,EO))];
+   },
+   exit(dl){
+     if(o.fx==='mask') return [...d.querySelectorAll('.in')].map((n,i)=>mkA(n,[{transform:'none'},{transform:'translateY(-112%) rotate(-2deg)'}],560,dl+i*50,EI,'forwards'));
+     return [mkA(d,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-16px)',filter:'blur(7px)'}],420,dl,EI,'forwards')];
+   }};
+};
+
+B.rule=o=>{
+  const v=!!o.v, th=o.h||1.5;
+  const d=v?box('rl',o.x,o.y,th,o.len):box('rl',o.x,o.y,o.len,th);
+  if(o.col)d.style.background=o.col; if(v)d.style.transformOrigin='50% 0';
+  const at=o.at||0, f=v?'scaleY':'scaleX';
+  return {el:d,at,spec:{x:o.x,y:o.y},sig:'r:'+[o.x,o.y,o.len].join(),
+   enter(base){return [hold(mkA(d,[{transform:`${f}(0)`},{transform:`${f}(1)`}],o.dur||1100,base+at,EIO))]},
+   exit(dl){return [mkA(d,[{transform:`${f}(1)`},{transform:`${f}(0)`}],420,dl,EI,'forwards')]}};
+};
+
+B.dot=o=>{
+  const R=o.r||17, d=box('dt',o.x-R,o.y-R,R*2,R*2);
+  d.innerHTML='<div class="rip"></div><div class="ring"></div><div class="core"></div>';
+  const [rip,ring,core]=d.children, at=o.at||0;
+  return {el:d,at,spec:{x:o.x-R,y:o.y-R},sig:'d:'+[o.x,o.y].join(),
+   enter(base){return [
+     hold(mkA(ring,[{transform:'scale(.2)',opacity:0},{transform:'scale(1)',opacity:1}],760,base+at,SPR)),
+     hold(mkA(core,[{transform:'scale(0)'},{transform:'scale(1)'}],700,base+at+110,SPR)),
+     hold(mkA(rip,[{transform:'scale(1)',opacity:.85},{transform:'scale(3)',opacity:0}],1500,base+at+360,'cubic-bezier(.2,.7,.2,1)'))]},
+   exit(dl){return [mkA(d,[{transform:'scale(1)',opacity:1},{transform:'scale(.2)',opacity:0}],380,dl,EI,'forwards')]}};
+};
+
+B.lead=o=>{
+  const dx=o.x2-o.x1, dy=o.y2-o.y1, len=Math.hypot(dx,dy), ang=Math.atan2(dy,dx)*180/Math.PI;
+  const d=box('ld',o.x1,o.y1-1,len,2); d.style.transform=`rotate(${ang}deg)`; d.style.transformOrigin='0 50%';
+  d.innerHTML='<i></i>'; const n=d.firstChild, at=o.at||0, dur=520+len*.45;
+  return {el:d,at,spec:{},sig:'l:'+[o.x1,o.y1,o.x2,o.y2].join(),dur,
+   enter(base){return [hold(mkA(n,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],dur,base+at,EIO))]},
+   exit(dl){return [mkA(n,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],440,dl,EI,'forwards')]}};
+};
+
+function glint(d,r){const g=document.createElement('div');g.className='glint';g.innerHTML='<i></i>';d.appendChild(g);return g.firstChild}
+
+B.glass=o=>{
+  const d=box('gl'+(o.thin?' thin':'')+(o.lens?' lens':''),o.x,o.y,o.w,o.h); d.style.borderRadius=o.r+'px';
+  d.style.transformOrigin=`${(o.ox??.5)*100}% ${(o.oy??.5)*100}%`;
+  const gi=o.lens?null:glint(d), at=o.at||0;
+  return {el:d,at,spec:{x:o.x,y:o.y,w:o.w,h:o.h},sig:o.id?('g:'+o.id):('g:'+[o.x,o.y,o.w,o.h].join()),
+   enter(base){const a=[hold(mkA(d,[{opacity:0,transform:'scale(.88)',filter:'blur(14px)'},{opacity:1,transform:'none',filter:'blur(0)'}],1000,base+at,EO))];
+     if(gi)a.push(hold(mkA(gi,[{transform:'translateX(0) skewX(-16deg)',opacity:0},{opacity:1,offset:.25},{transform:'translateX(560%) skewX(-16deg)',opacity:0}],1300,base+at+500,'ease-in-out')));return a},
+   exit(dl){return [mkA(d,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'scale(.94)',filter:'blur(10px)'}],460,dl,EI,'forwards')]}};
+};
+
+B.photo=o=>{
+  const pad=o.pad??10, r=o.r??20, dir=o.dir||'l', fr=ROT(r);
+  const d=box('ph gl',o.x,o.y,o.w,o.h); d.style.borderRadius=(r+pad)+'px';
+  const pic=document.createElement('div'); pic.className='pic'; pic.style.inset=pad+'px'; pic.style.borderRadius=r+'px';
+  const z=document.createElement('div'); z.className='z'; const im=new Image(); im.src='img/'+o.key+'.jpg'; im.decoding='async'; im.alt='';
+  if(o.pos)im.style.objectPosition=o.pos; z.appendChild(im); pic.appendChild(z); d.appendChild(pic);
+  const gi=glint(d), at=o.at||0, dur=o.dur||1200;
+  const e={el:d,at,spec:{x:o.x,y:o.y,w:o.w,h:o.h},sig:'p:'+o.key,
+   enter(base){
+     const a=[];
+     if(o.behind){ // slides out from behind a sibling
+       a.push(hold(mkA(d,[{opacity:0,transform:`translateX(${-o.behind}px) scale(.96)`},{opacity:1,transform:'none'}],1300,base+at,EO)));
+     }else a.push(hold(mkA(d,[{opacity:0,transform:'scale(.965) translateY(14px)'},{opacity:1,transform:'none'}],900,base+at,EO)));
+     a.push(hold(mkA(pic,[{clipPath:fr(HID[dir])},{clipPath:fr(SHOW)}],dur,base+at+140,WIPE)));
+     a.push(hold(mkA(z,[{transform:'scale(1.24)',filter:'brightness(.5) saturate(.7)'},{transform:'scale(1)',filter:'brightness(1) saturate(1)'}],dur+700,base+at+140,EO)));
+     a.push(hold(mkA(gi,[{transform:'translateX(0) skewX(-16deg)',opacity:0},{opacity:1,offset:.25},{transform:'translateX(620%) skewX(-16deg)',opacity:0}],1400,base+at+dur*.7,'ease-in-out')));
+     return a},
+   exit(dl){return [
+     mkA(pic,[{clipPath:fr(SHOW)},{clipPath:fr(HID[dir])}],620,dl,WIPE,'forwards'),
+     mkA(d,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],520,dl+120,EI,'forwards')]},
+   kb(){ if(RM||o.kb===false)return; const a=im.animate([{transform:'scale(1) translate(0,0)'},{transform:'scale(1.07) translate(-1.2%,-.8%)'}],{duration:18000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}); a.startTime=0; }};
+  return e;
+};
+
+/* ── slide model ── */
+const S=[]; let C=null;
+const slide=(name,notes,opt={})=>{C={name,notes,amb:opt.amb||null,curtain:!!opt.curtain,defs:[]};S.push(C);return C};
+const add=o=>{C.defs.push(o);return o};
+
+/* ── builders into DOM ── */
+function buildAll(){
+  S.forEach(s=>{
+    s.root=document.createElement('div'); s.root.className='sl'; s.els=[]; s.byId={};
+    s.defs.forEach(o=>{const b=B[o.k](o); b.id=o.id; b.root=s; s.root.appendChild(b.el); s.els.push(b); if(o.id)s.byId[o.id]=b;});
+    stage.appendChild(s.root);
+  });
+}
+
+/* ── ambient ── */
+let ambKey=undefined, ambEls=[];
+function setAmb(key){
+  if(key===ambKey)return; ambKey=key;
+  const old=ambEls.splice(0);
+  old.forEach(o=>{const a=o.animate([{opacity:1},{opacity:0}],{duration:1500*T,fill:'forwards',easing:'ease'});a.finished.then(()=>o.remove()).catch(()=>{})});
+  if(!key)return;
+  const L=document.createElement('div'); L.className='amb'; const im=new Image(); im.src='amb/'+key+'.jpg'; L.appendChild(im);
+  stage.insertBefore(L,$('.vig')); L.animate([{opacity:0},{opacity:.55}],{duration:1500*T,fill:'forwards',easing:'ease'}); ambEls.push(L);
+}
+
+/* ── transitions ── */
+let cur=-1, z=10, pend=null;
+function settle(){ if(pend){const p=pend;pend=null;p.anims.forEach(a=>{try{a.finish()}catch(e){}});p.done();} }
+function morph(a,b){
+  const f0={},f1={},m={x:'left',y:'top',w:'width',h:'height'};
+  for(const p in m){ if(a.spec[p]!=null&&b.spec[p]!=null&&a.spec[p]!==b.spec[p]){f0[m[p]]=a.spec[p]+'px';f1[m[p]]=b.spec[p]+'px'} }
+  if(a.spec.col&&b.spec.col&&a.spec.col!==b.spec.col){f0.color=a.spec.col;f1.color=b.spec.col}
+  if(!Object.keys(f0).length)return [];
+  return [b.el.animate([f0,f1],{duration:1150*T,easing:EIO,fill:'both'})];
+}
+function go(n,opt={}){
+  n=Math.max(0,Math.min(S.length-1,n)); settle();
+  const A=(cur>=0&&cur!==n&&!opt.replay&&!opt.first)?S[cur]:null, Bs=S[n]; cur=n;
+  history.replaceState(null,'','#'+(n+1)); $('#pg').textContent=(n+1)+' / '+S.length; $('#notes').textContent=Bs.notes||'';
+  const seek=opt.seek; const curtain=Bs.curtain&&A&&seek==null;
+  const base=seek!=null?0:(A?(curtain?900:520):220);
+  const sharedB=new Set(), sharedA=new Set(), anims=[];
+  if(A) Bs.els.forEach(b=>{ if(!b.id)return; const a=A.byId[b.id]; if(a&&a.sig===b.sig){sharedA.add(a);sharedB.add(b);b._a=a} });
+  if(A) A.root.getAnimations({subtree:true}).forEach(x=>{ if(x.effect.getTiming().iterations!==Infinity){try{x.finish()}catch(e){}} });
+  // activate B
+  Bs.root.getAnimations({subtree:true}).forEach(x=>x.cancel());
+  Bs.root.style.display='block'; Bs.root.style.zIndex=++z;
+  const enters=[];
+  Bs.els.forEach(b=>{ b.el.style.visibility=''; if(b.kb)b.kb(); if(!sharedB.has(b))enters.push(...b.enter(base)); else anims.push(...morph(b._a,b)); });
+  sharedA.forEach(a=>a.el.style.visibility='hidden');
+  // exit A
+  let exitMs=0;
+  if(A){
+    const list=A.els.filter(e=>!sharedA.has(e)).sort((x,y)=>y.at-x.at), step=Math.min(24,240/Math.max(1,list.length)), ex=[];
+    list.forEach((e,i)=>ex.push(...e.exit((curtain?250:0)+i*step)));
+    anims.push(...ex); exitMs=1400*T;
+    Promise.all(ex.map(a=>a.finished.catch(()=>{}))).then(()=>{ if(cur!==n||!pend){} });
+  }
+  setAmb(Bs.amb);
+  if(curtain) runCurtain();
+  anims.push(...enters);
+  const done=()=>{ if(A&&A!==Bs){A.root.style.display='none';A.root.getAnimations({subtree:true}).forEach(x=>x.cancel());A.els.forEach(e=>e.el.style.visibility='')} };
+  if(seek!=null){ enters.forEach(a=>{a.currentTime=seek}); A&&done(); anims.forEach(a=>{if(!enters.includes(a))try{a.finish()}catch(e){}}); return; }
+  enters.forEach(a=>a.play());
+  const tmo=setTimeout(()=>{ if(pend&&pend.token===tmo){pend=null;done()} },exitMs+700*T);
+  pend={anims:A?anims.filter(a=>!enters.includes(a)):[],done:()=>{clearTimeout(tmo);done()},token:tmo};
+  // enters keep running independently; settle() only fast-forwards exits and morphs
+  pend.anims.forEach(a=>a.finished.catch(()=>{}));
+}
+function runCurtain(){
+  let c=$('#curtain'); if(!c){c=document.createElement('div');c.id='curtain';c.className='gl thin';Object.assign(c.style,{position:'absolute',inset:'0',zIndex:900,borderRadius:'0',pointerEvents:'none',opacity:0});stage.appendChild(c)}
+  c.style.opacity=1;
+  const a=c.animate([{clipPath:'inset(0 100% 0 0)',easing:WIPE},{clipPath:'inset(0 0 0 0)',offset:.5,easing:WIPE},{clipPath:'inset(0 0 0 100%)'}],{duration:1500*T,fill:'forwards'});
+  a.finished.then(()=>{c.style.opacity=0}).catch(()=>{});
+}
+
+/* ── ui ── */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;stage._s=s}
+addEventListener('resize',fit);
+let hudT; const hud=$('#hud'); const wake=()=>{hud.classList.add('on');clearTimeout(hudT);hudT=setTimeout(()=>hud.classList.remove('on'),2600)};
+addEventListener('pointermove',e=>{
+  wake(); const g=e.target.closest&&e.target.closest('.gl'); if(g){const r=g.getBoundingClientRect(),s=stage._s||1;g.style.setProperty('--mx',((e.clientX-r.left)/s)+'px');g.style.setProperty('--my',((e.clientY-r.top)/s)+'px')}
+});
+const next=()=>go(cur+1), prev=()=>go(cur-1), replay=()=>go(cur,{replay:true});
+addEventListener('keydown',e=>{
+  const k=e.key; if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')go(0); else if(k==='End')go(S.length-1);
+  else if(k==='r'||k==='R')replay(); else if(k==='n'||k==='N')$('#notes').classList.toggle('on');
+  else if(k==='f'||k==='F')toggleFS();
+});
+function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+document.addEventListener('click',e=>{ if(e.target.closest('#hud'))return; if(e.clientX<innerWidth*.18)prev(); else next(); });
+$('#prev').onclick=e=>{e.stopPropagation();prev()}; $('#next').onclick=e=>{e.stopPropagation();next()};
+$('#rep').onclick=e=>{e.stopPropagation();replay()}; $('#nt').onclick=e=>{e.stopPropagation();$('#notes').classList.toggle('on')}; $('#fs').onclick=e=>{e.stopPropagation();toggleFS()};
+let tx=null; addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{ if(tx==null)return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50){dx<0?next():prev()} });
+
+async function boot(){
+  fit();
+  try{ await Promise.race([Promise.all([document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('italic 400 40px "Instrument Serif"'),document.fonts.load('500 24px "Inter Tight"')]),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
+  defineSlides(); buildAll();
+  const h=parseInt(location.hash.slice(1))||1; go(h-1,{first:true}); wake();
+  // warm the cache for what comes next
+  S.forEach(s=>s.defs.forEach(o=>{if(o.k==='photo'){const i=new Image();i.src='img/'+o.key+'.jpg'}}));
+}
+window.__go=(i,o)=>go(i,o); window.__S=S;
+
+/* ───────── content ───────── */
+const PAD=10;
+const ar=k=>SIZES[k][0]/SIZES[k][1];
+const _cv=document.createElement('canvas').getContext('2d');
+const tw=(t,font)=>{_cv.font=font;return _cv.measureText(t).width};
+
+const txt=(t,x,y,w,o={})=>({k:'text',t,x,y,w,ff:'sans',size:30,...o});
+const rule=(x,y,len,o={})=>({k:'rule',x,y,len,...o});
+const glass=o=>({k:'glass',...o});
+const photo=o=>({k:'photo',...o});
+
+function head(kick,title,o={}){
+  add(txt(kick,120,84,1400,{size:26,wt:500,col:MUc,at:o.at||0,id:'kick'}));
+  add(txt(title,120,126,1600,{ff:'serif',size:o.size||92,fx:'mask',lh:1.02,at:(o.at||0)+90}));
+}
+function fig(n,t,x,y,w,at){add(txt(`<i class="fg">Fig. ${n}</i>${t}`,x,y,w,{size:24,col:MUc,at}))}
+
+/* lay photos out in a row, biggest height that fits */
+function rowFit(keys,{x0=120,W=1680,gap=32,hMax=640}={}){
+  let ih=hMax-2*PAD; const need=h=>keys.reduce((s,k)=>s+h*ar(k)+2*PAD,0)+gap*(keys.length-1);
+  while(need(ih)>W)ih-=2;
+  let x=x0; return keys.map(k=>{const iw=Math.round(ih*ar(k)),r={key:k,x,iw,ih,w:iw+2*PAD,h:ih+2*PAD};x+=r.w+gap;return r});
+}
+function P(r,y,o={}){r.y=y;add(photo({key:r.key,x:r.x,y,w:r.w,h:r.h,...o}));return r}
+function one(key,x,y,ih,o={}){const iw=Math.round(ih*ar(key));return P({key,x,iw,ih,w:iw+2*PAD,h:ih+2*PAD},y,o)}
+const tgt=(r,u,v)=>[Math.round(r.x+PAD+u*r.iw),Math.round(r.y+PAD+v*r.ih)];
+const DX=(rs,top,bot)=>top+( (bot-top)-Math.max(...rs.map(r=>r.h)) )/2;
+
+function dot(x,y,at,r){add({k:'dot',x,y,at,r})}
+function callout(px,py,lx,ly,lw,lh,head_,at){
+  const ex=lx, ey=ly+lh/2, len=Math.hypot(ex-px,ey-py), dur=520+len*.45, la=at+420;
+  add({k:'dot',x:px,y:py,at,r:17});
+  add({k:'lead',x1:px,y1:py,x2:ex,y2:ey,at:la});
+  const g=la+dur-170;
+  add(glass({x:lx,y:ly,w:lw,h:lh,r:30,at:g,ox:0,oy:.5}));
+  const n=head_.split('|').length, size=36, lhh=1.18, th=n*size*lhh;
+  add(txt(head_,lx+34,ly+(lh-th)/2,lw-60,{ff:'serif',size,lh:lhh,at:g+260}));
+  return g+900;
+}
+
+const OPL=['Before','Class I','Class II','After'], FXL=['Before','Primary impression','Wax-up','Preparation','Secondary impression','Try-in','Cementation','After'], PRL=['Before','Treatment','After'];
+function dock(set,labels,curI,at=350){
+  const N=labels.length,x0=120,W=1680,y=964,h=76;
+  add(glass({x:x0,y,w:W,h,r:38,at,id:'dock'+set,thin:true,ox:.5,oy:1}));
+  const fs=N>6?21:24, cx=i=>x0+W*(i+.5)/N, lw=Math.min(W/N-10, tw(labels[curI],`500 ${fs}px "Inter Tight"`)+(N>6?40:64));
+  add(glass({x:Math.round(cx(curI)-lw/2),y:y+12,w:Math.round(lw),h:52,r:26,at:at+420,id:'lens'+set,lens:true}));
+  labels.forEach((l,i)=>add(txt(l,Math.round(cx(i)-W/N/2),y,Math.round(W/N),{size:fs,wt:500,al:'center',lh:h/fs,nw:1,col:i===curI?TXc:(i<curI?MIDc:LOc),fx:'fade',at:at+300+i*40,id:'dl'+set+i})));
+}
+
+function defineSlides(){
+/* 1 ─ title */
+slide('title','Welcome everyone. Introduce the university, the faculty and the case.');
+add(txt('Clinical case|presentation',120,262,1100,{ff:'serif',size:158,fx:'mask',lh:.97,at:150}));
+add(rule(124,628,140,{col:COc,h:3,at:1150}));
+add(txt('Faculty of Dental Medicine',120,666,1000,{size:40,col:MIDc,at:1300}));
+add(txt('[Add university details here]',120,730,1000,{size:28,col:MUc,it:true,at:1450}));
+add(glass({x:1290,y:200,w:440,h:440,r:220,at:350,id:'disc'}));
+add(txt('KSIU logo',1290,396,440,{ff:'serif',size:50,col:MUc,it:true,al:'center',at:1000}));
+add(txt('King Salman|International University',1190,700,640,{ff:'serif',size:46,al:'center',lh:1.14,at:1150}));
+
+/* 2 ─ team */
+slide('team','Introduce yourself, your group and your supervising doctor.');
+head('Today','Who is presenting');
+[['Presented by','[Student name]'],['Supervised by','[Dr. name]'],['Group and date','[Group, date]']].forEach(([l,v],i)=>{
+  const y=330+i*215,t=500+i*320; add(rule(120,y,900,{at:t,dur:900}));
+  add(txt(l,120,y+24,800,{size:26,col:MUc,at:t+250})); add(txt(v,120,y+68,900,{ff:'serif',size:66,col:MUc,it:true,at:t+380}));
+});
+add(glass({x:1180,y:250,w:620,h:640,r:40,at:600,ox:1,oy:.5,id:'covers'}));
+add(txt('This case covers',1240,306,500,{size:26,col:MUc,wt:500,at:1200}));
+['Periodontics','Operative dentistry','Fixed prosthodontics'].forEach((t,i)=>{
+  const y=400+i*150,tt=1350+i*260; add(rule(1240,y,500,{at:tt,dur:800})); add(txt(t,1240,y+30,500,{ff:'serif',size:52,lh:1.1,at:tt+240}));
+});
+
+/* 3 ─ roadmap */
+slide('roadmap','Quick roadmap of what we will walk through.');
+head('Roadmap','What we will do');
+add(rule(160,566,1600,{dur:2000,at:500,col:'rgba(244,239,230,.35)'}));
+[['The patient','Who he is'],['Problems','What we found'],['Plan','What we will do'],['Perio','Before, during, after'],['Operative','Before, during, after'],['Fixed','Before, during, after'],['Results','Before and after']].forEach(([a,b],i)=>{
+  const x=160+Math.round(i*1600/6), t=500+Math.round(i*2000/6);
+  add({k:'dot',x,y:566,at:t,r:19});
+  add(txt(String(i+1),x-100,452,200,{ff:'serif',size:44,col:COc,it:true,al:'center',at:t+120}));
+  add(txt(a,x-130,628,260,{ff:'serif',size:48,al:'center',lh:1.1,at:t+240}));
+  add(txt(b,x-130,696,260,{size:25,col:MUc,al:'center',lh:1.3,at:t+340}));
+});
+
+/* 4 ─ patient (framed portrait) */
+slide('patient','This is the patient. Walk through his basic data, then the condition of his mouth.',{amb:'face_pre'});
+const pr=one('face_pre',140,90,880,{id:'portrait',dir:'u',dur:1500,at:100});
+head('The patient','Meet him',{at:700});
+// move the header to the right column
+C.defs.splice(-2,2);
+add(txt('The patient',1010,84,800,{size:26,wt:500,col:MUc,at:900}));
+add(txt('Meet him',1010,126,800,{ff:'serif',size:92,fx:'mask',lh:1.02,at:980}));
+const rows=[['Name','[Patient name]',250],['Age','[Age]',360],['Gender and occupation','[Gender, occupation]',470],['Chief concern','Stained teeth and a missing lateral incisor',611]];
+const [mx,my]=tgt(pr,.49,.615);
+rows.forEach(([l,v,y],i)=>{
+  const t=1700+i*620, last=i===3, px=last?mx:pr.x+pr.w, py=last?my:y+34;
+  add({k:'dot',x:px,y:py,at:t,r:last?19:14});
+  add({k:'lead',x1:px,y1:py,x2:985,y2:y+34,at:t+380});
+  add(txt(l,1010,y,780,{size:25,col:MUc,wt:500,at:t+1050}));
+  add(txt(v,1010,y+34,800,{ff:'serif',size:last?44:54,col:last?TXc:MUc,it:!last,lh:1.1,at:t+1150}));
+});
+
+/* 5 ─ chief complaint */
+slide('complaint','Read his chief complaint in his own words.',{amb:'face_pre'});
+add(photo({key:'face_pre',x:120,y:150,w:380,h:500,id:'portrait',dir:'u'}));
+add(glass({x:620,y:150,w:1180,h:720,r:44,at:500,ox:0,oy:.5}));
+add(txt('Chief complaint',700,212,800,{size:26,wt:500,col:MUc,at:1100}));
+add(txt('&ldquo;',690,236,300,{ff:'serif',size:260,col:COc,lh:1,at:1250}));
+add(txt('[Write the chief complaint here, in the patient&rsquo;s own words]',700,450,1060,{ff:'serif',size:62,col:MUc,it:true,lh:1.2,at:1500}));
+add(rule(700,752,1060,{at:2300,dur:900}));
+add(txt('[Patient name, age]',700,778,900,{size:30,col:MIDc,at:2500}));
+
+/* 6 ─ history */
+slide('history','Medical history, dental history and habits.',{amb:'face_pre'});
+add(photo({key:'face_pre',x:120,y:150,w:380,h:500,id:'portrait',dir:'u'}));
+add(glass({x:620,y:150,w:1180,h:720,r:44,at:300,ox:0,oy:.5,id:'hist'}));
+add(txt('His background',700,206,800,{size:26,wt:500,col:MUc,at:900}));
+add(txt('History',700,246,800,{ff:'serif',size:92,fx:'mask',lh:1.02,at:980}));
+[['Medical history',['Systemic diseases','Medications','Allergies']],['Dental history',['Previous treatment','Last visit','Main complaints']],['Habits',['Brushing','Smoking','Diet']]].forEach(([l,ls],i)=>{
+  const x=700+i*368, t=1300+i*320;
+  add(rule(x,430,330,{at:t,dur:800,col:'rgba(244,239,230,.45)'})); add(txt(l,x,452,330,{ff:'serif',size:44,lh:1.1,at:t+220}));
+  ls.forEach((s,j)=>{add(rule(x,552+j*92,330,{at:t+380+j*130,dur:700})); add(txt('['+s+']',x,572+j*92,330,{size:26,col:MUc,it:true,at:t+520+j*130}))});
+});
+
+/* 7 ─ overview */
+slide('problems','Everything we found, department by department.',{amb:'pre_perio'});
+head('Before treatment','What we found');
+// proper fixed-size frames for the three
+[['pre_perio','Perio','Calculus and stains',.40,.52],['pre_oper','Operative','Carious lesion in a molar',.42,.45],['pre_front','Fixed','Missing lateral incisor',.69,.48]].forEach(([k,dep,lab,u,v],i)=>{
+  const x=120+i*600,y=290,w=540,h=450,t=450+i*750;
+  const iw=w-2*PAD, ih=h-2*PAD;
+  add(photo({key:k,x,y,w,h,at:t,dir:'l'}));
+  const r={x,y,iw,ih}; const [px,py]=tgt(r,u,v); dot(px,py,t+1300,16);
+  fig(i+1,dep,x,y+h+30,w,t+1300);
+  add(txt(lab,x,y+h+76,w,{ff:'serif',size:46,lh:1.1,at:t+1450}));
+});
+
+/* 8 ─ perio problem */
+slide('perio_problem','Perio: heavy calculus and stains on the lower teeth.',{amb:'pre_perio'});
+head('Problem 1, periodontics','Calculus and stains');
+const r8=one('pre_perio',120,340,470,{at:400,dir:'l',dur:1300});
+fig(1,'Lower arch, occlusal view',120,r8.y+r8.h+28,900,1900);
+let ta=callout(...tgt(r8,.40,.55),1240,350,560,150,'Heavy calculus on|the lower front teeth',1900);
+callout(...tgt(r8,.88,.22),1240,570,560,150,'Brown stains on|the molars',ta+250);
+
+/* 9 ─ operative problem */
+slide('oper_problem','Operative: a carious lesion on the molar.',{amb:'pre_oper'});
+head('Problem 2, operative dentistry','Carious lesion');
+const r9=one('pre_oper',120,270,620,{at:400,dir:'l',dur:1300});
+const t9=callout(...tgt(r9,.42,.45),1200,340,600,150,'Dark carious lesion on|the chewing surface',1800);
+add(rule(1200,590,600,{at:t9+300,dur:800}));
+add(txt('Classification',1200,610,600,{size:24,col:MUc,wt:500,at:t9+500}));
+add(txt('[Class I or Class II]',1200,646,600,{ff:'serif',size:44,col:MUc,it:true,at:t9+620}));
+
+/* 10 ─ fixed problem */
+slide('fixed_problem','Fixed: a missing lateral incisor. The X-ray confirms the space.',{amb:'pre_front'});
+head('Problem 3, fixed prosthodontics','Missing lateral incisor');
+const rs10=rowFit(['pre_front','xr_pre1','pre_side'],{gap:36,hMax:610}); const y10=DX(rs10,260,860)+10;
+rs10.forEach((r,i)=>P(r,y10,{at:400+i*320,dur:1200}));
+['Missing lateral incisor','X-ray: empty space between the roots','Lateral view'].forEach((t,i)=>fig(i+1,t,rs10[i].x+6,y10+rs10[i].h+26,rs10[i].w,1900+i*220));
+dot(...tgt(rs10[0],.69,.48),2700,17); dot(...tgt(rs10[1],.50,.60),3000,17);
+
+/* 11 ─ plan */
+slide('plan','The plan: perio first, then operative, then fixed.',{amb:'pre_front'});
+head('Treatment plan','What we will do');
+[['1','Perio','Clean the teeth and heal the gums with scaling and polishing.'],['2','Operative','Remove the decay and restore the molar.'],['3','Fixed','Replace the missing lateral incisor with a fixed bridge.']].forEach(([n,t,d],i)=>{
+  const x=120+i*600,tt=500+i*650;
+  add(rule(x,330,2,{v:true,len:540,at:tt,dur:1000,h:1.5}));
+  add(txt(n,x+40,340,300,{ff:'serif',size:210,col:i===2?COc:'rgba(244,239,230,.22)',it:true,lh:1,at:tt+260}));
+  add(txt(t,x+44,610,480,{ff:'serif',size:70,lh:1.05,at:tt+420}));
+  add(txt(d,x+44,704,440,{size:30,col:MUc,lh:1.42,at:tt+560}));
+});
+add(txt('[Adjust the wording to match your doctor]',120,930,1200,{size:26,col:MUc,it:true,at:3200}));
+
+/* chapter helper */
+function chapter(num,name,sub,key,notes,ih){
+  slide('ch'+num,notes,{amb:key,curtain:true});
+  add(txt('Chapter '+num,120,300,700,{size:28,wt:500,col:MIDc,at:300}));
+  add(txt(name,120,350,900,{ff:'serif',size:200,fx:'mask',lh:.98,at:450}));
+  add(rule(124,626,140,{col:COc,h:3,at:1500}));
+  add(txt(sub,120,664,760,{size:36,col:MUc,lh:1.3,at:1650}));
+  const iw=Math.round(ih*ar(key)); const r=one(key,1860-(iw+2*PAD),540-(ih+2*PAD)/2,ih,{at:700,dir:'l',dur:1500,kb:true});
+}
+chapter('1','Perio','Before, during and after treatment','pre_perio','Chapter one: periodontics.',430);
+
+/* 13 ─ perio journey */
+slide('perio_journey','Perio treatment: from calculus and stains to a clean, healthy arch.',{amb:'post_perio'});
+head('Periodontics','Before and after cleaning');
+const a13=one('pre_perio',120,290,380,{at:400,dir:'l',dur:1300}), b13=one('post_perio',976,290,380,{at:1500,dir:'r',dur:1300});
+[[a13,'Before',2100],[b13,'After',3100]].forEach(([r,l,t])=>{add(glass({x:r.x+30,y:r.y+r.h-30-58,w:l==='Before'?156:132,h:58,r:29,at:t,ox:0,oy:1,thin:true})); add(txt(l,r.x+30,r.y+r.h-30-58,l==='Before'?156:132,{ff:'serif',size:36,al:'center',lh:58/36,at:t+250}))});
+add(rule(120,770,1680,{at:3500,dur:1000}));
+add(txt('What we did',120,792,600,{size:24,col:MUc,wt:500,at:3700}));
+add(txt('[Scaling and polishing. Describe the steps and materials]',120,826,1500,{ff:'serif',size:38,col:MUc,it:true,at:3800}));
+dock('P',PRL,1,3300);
+
+chapter('2','Operative','Class I and Class II restorations','pre_oper','Chapter two: operative dentistry.',560);
+
+/* 15 ─ operative before */
+slide('op_pre','Operative before: the carious molar and the overall view.',{amb:'pre_oper'});
+head('Operative dentistry','Where we started');
+const rs15=rowFit(['pre_oper','pre_open'],{gap:40,hMax:580}); const y15=250;
+rs15.forEach((r,i)=>P(r,y15,{at:400+i*350,dur:1300}));
+fig(1,'Carious lesion on the molar',rs15[0].x+6,y15+rs15[0].h+26,rs15[0].w,1900); fig(2,'Open mouth view',rs15[1].x+6,y15+rs15[1].h+26,rs15[1].w,2150);
+dot(...tgt(rs15[0],.42,.45),2500,17);
+{const px=rs15[1].x+rs15[1].w+56,pw=1800-px,ph=rs15[0].h;
+ add(glass({x:px,y:y15,w:pw,h:ph,r:40,at:1500,ox:0,oy:.5}));
+ add(txt('What we saw',px+54,y15+54,pw-100,{size:26,wt:500,col:MUc,at:2100}));
+ add(txt('A carious lesion on the molar',px+54,y15+96,pw-108,{ff:'serif',size:58,lh:1.1,fx:'mask',at:2200}));
+ add(rule(px+54,y15+ph-250,pw-108,{at:2800,dur:800}));
+ add(txt('[Add notes: history of the tooth and symptoms]',px+54,y15+ph-224,pw-108,{size:30,col:MUc,it:true,lh:1.4,at:3000}));}
+dock('O',OPL,0,500);
+
+/* step slides */
+function step(kick,title,keys,doing,notes,set,labels,ci,amb,stepNo){
+  slide('step_'+title,notes,{amb});
+  head(kick,title);
+  const rs=rowFit(keys,{gap:30,hMax:640,W:keys.length>1?1000:560}); const y=250;
+  rs.forEach((r,i)=>P(r,y,{at:400+i*300,dur:1300}));
+  const px=rs[rs.length-1].x+rs[rs.length-1].w+60, pw=1800-px, ph=rs[0].h;
+  add(glass({x:px,y,w:pw,h:ph,r:40,at:900,ox:0,oy:.5}));
+  add(txt('What we did',px+54,y+54,pw-100,{size:26,wt:500,col:MUc,at:1500}));
+  add(txt(doing,px+54,y+96,pw-108,{ff:'serif',size:64,lh:1.08,at:1600,fx:'mask'}));
+  if(stepNo)add(txt(`<i class="fg">Step ${stepNo}</i>of 6`,px+54,y+ph-92,pw-108,{size:26,col:MUc,at:2600}));
+  add(rule(px+54,y+ph-250,pw-108,{at:2200,dur:800}));
+  add(txt('[Add notes: materials and technique]',px+54,y+ph-224,pw-108,{size:30,col:MUc,it:true,lh:1.4,at:2400}));
+  dock(set,labels,ci,500);
+}
+step('Operative dentistry','Class I',['op_c1'],'Cavity preparation and restoration','Class I: cavity preparation and restoration.','O',OPL,1,'op_c1');
+step('Operative dentistry','Class II',['op_c2a','op_c2b'],'Rubber dam isolation','Class II: rubber dam isolation and matrix.','O',OPL,2,'op_c2a');
+
+/* 18 ─ operative after */
+slide('op_post','Operative after: the finished restorations.',{amb:'post_c1'});
+head('Operative dentistry','After treatment');
+const rs18=rowFit(['post_c1','post_c2a','post_c2b'],{gap:34,hMax:560}); const y18=DX(rs18,250,880)+10;
+rs18.forEach((r,i)=>P(r,y18,{at:400+i*320,dur:1300}));
+['Class I restoration','Class II, rubber dam in place','Class II, side view'].forEach((t,i)=>fig(i+1,t,rs18[i].x+6,y18+rs18[i].h+26,rs18[i].w,1800+i*220));
+dock('O',OPL,3,500);
+
+chapter('3','Fixed','From impressions to the final bridge','pre_front','Chapter three: fixed prosthodontics.',600);
+
+/* 20 ─ fixed before */
+slide('fx_pre','Fixed before: missing lateral, adjacent teeth and the X-ray.',{amb:'pre_front'});
+head('Fixed prosthodontics','Where we started');
+const rs20=rowFit(['pre_front','xr_pre1','pre_side'],{gap:36,hMax:620}); const y20=DX(rs20,250,930)+10;
+rs20.forEach((r,i)=>P(r,y20,{at:400+i*320,dur:1300}));
+dot(...tgt(rs20[0],.69,.48),2100,17); dot(...tgt(rs20[1],.50,.60),2400,17);
+dock('F',FXL,0,500);
+
+const fxstep=(i,title,doing,keys,notes,amb)=>step('Fixed prosthodontics',title,keys,doing,notes,'F',FXL,i,amb,i);
+fxstep(1,'Primary impression','Alginate impression of both arches',['imp_primary'],'Step one: primary impression.','imp_primary');
+fxstep(2,'Wax-up','Diagnostic wax-up on the cast',['imp_wax'],'Step two: diagnostic wax-up.','imp_wax');
+fxstep(3,'Tooth preparation','Preparing the abutment teeth',['prep_front','prep_occl'],'Step three: tooth preparation.','prep_front');
+fxstep(4,'Secondary impression','Secondary impression with two materials',['imp_second'],'Step four: secondary impression.','imp_second');
+
+/* 25 ─ try-in */
+slide('fx_5','Try-in: fit, shade and smile before cementation.',{amb:'try_face'});
+head('Fixed prosthodontics','Try-in');
+const rs25=rowFit(['try_front','try_face','try_side','try_mirror'],{gap:26,hMax:470}); const y25=250;
+rs25.forEach((r,i)=>P(r,y25,{at:400+i*280,dur:1300}));
+const by=y25+rs25[0].h+52;
+add(rule(120,by,1680,{at:1900,dur:1000}));
+add(txt('What we checked',120,by+24,600,{size:24,col:MUc,wt:500,at:2100}));
+add(txt('Fit, shade and smile',120,by+60,1500,{ff:'serif',size:56,at:2200}));
+add(txt('[Add notes from the try-in]',120,by+136,1500,{size:30,col:MUc,it:true,at:2400}));
+dock('F',FXL,5,500);
+
+/* 26 ─ cementation */
+slide('fx_6','Cementation: X-rays before and after.',{amb:'xr_post_cem'});
+head('Fixed prosthodontics','Cementation');
+const rs26=rowFit(['xr_pre_cem','xr_post_cem'],{gap:40,hMax:500}); const y26=250;
+rs26.forEach((r,i)=>P(r,y26,{at:400+i*700,dur:1300}));
+fig(1,'Before cementation',rs26[0].x+6,y26+rs26[0].h+26,rs26[0].w,1500); fig(2,'After cementation',rs26[1].x+6,y26+rs26[1].h+26,rs26[1].w,2200);
+const cx26=rs26[1].x+rs26[1].w+56;
+add(glass({x:cx26,y:y26,w:1800-cx26,h:rs26[0].h,r:40,at:2400,ox:0,oy:.5}));
+add(txt('What we did',cx26+50,y26+52,500,{size:26,wt:500,col:MUc,at:3000}));
+add(txt('[Add notes: cement and final check]',cx26+50,y26+100,1800-cx26-100,{ff:'serif',size:40,col:MUc,it:true,lh:1.25,at:3100}));
+dock('F',FXL,6,500);
+
+/* 27 ─ fixed after */
+slide('fx_7','Fixed after: the final bridge in the mouth.',{amb:'post_front'});
+head('Fixed prosthodontics','After treatment');
+const rs27=rowFit(['post_front','post_occl','post_side','post_mirror'],{gap:26,hMax:620}); const y27=DX(rs27,250,900)+10;
+rs27.forEach((r,i)=>P(r,y27,{at:400+i*280,dur:1300}));
+['Front view','Occlusal view of the bridge','Side view','Mirror view'].forEach((t,i)=>fig(i+1,t,rs27[i].x+6,y27+rs27[i].h+26,rs27[i].w,1700+i*200));
+dock('F',FXL,7,500);
+
+/* before and after finale */
+function pill(x,y,w,l,at){add(glass({x,y,w,h:60,r:30,at,ox:0,oy:1,thin:true})); add(txt(l,x,y,w,{ff:'serif',size:38,al:'center',lh:60/38,at:at+250}))}
+slide('ba_perio','Perio before and after.',{amb:'post_perio'});
+head('Before and after','Perio',{size:80});
+{const wi=800,hi=Math.round(wi/ar('pre_perio')),y=Math.round(540-(hi+20)/2)+50;
+ add(photo({key:'pre_perio',x:120,y,w:wi+20,h:hi+20,at:400,dir:'l',dur:1400}));
+ add(photo({key:'post_perio',x:980,y,w:wi+20,h:hi+20,at:1700,dir:'r',dur:1400}));
+ pill(150,y+hi+20-90,168,'Before',2200); pill(1010,y+hi+20-90,148,'After',3200);}
+
+slide('ba_oper','Operative before and after.',{amb:'post_c2a'});
+head('Before and after','Operative',{size:80});
+{const iw=800,ih=600,y=250,w=iw+20,h=ih+20;
+ add(photo({key:'pre_oper',x:120,y,w,h,at:400,dir:'l',dur:1400}));
+ add(photo({key:'post_c2a',x:980,y,w,h,at:1700,dir:'r',dur:1400}));
+ pill(150,y+h-90,168,'Before',2200); pill(1010,y+h-90,148,'After',3200);}
+
+slide('ba_fixed','Fixed before and after.',{amb:'post_front'});
+head('Before and after','Fixed',{size:80});
+{const iw=800,ih=600,y=250,w=iw+20,h=ih+20;
+ add(photo({key:'pre_front',x:120,y,w,h,at:400,dir:'l',dur:1400,pos:'50% 52%'}));
+ add(photo({key:'post_front',x:980,y,w,h,at:1700,dir:'r',dur:1400}));
+ pill(150,y+h-90,168,'Before',2200); pill(1010,y+h-90,148,'After',3200);}
+
+slide('ba_face','Full face before and after.',{amb:'face_post'});
+{const ih=720,iw=Math.round(ih*ar('face_pre')),w=iw+20,h=ih+20,gap=70,x0=Math.round((1920-2*w-gap)/2),y=190;
+ add(txt('Before and after',x0,84,900,{size:26,wt:500,col:MUc,at:0,id:'kick'}));
+ add(txt('The whole face',x0,126,1400,{ff:'serif',size:80,fx:'mask',lh:1.02,at:90}));
+ add(photo({key:'face_post',x:x0+w+gap,y:y+60,w,h,at:1400,dir:'u',dur:1500,behind:w+gap}));
+ add(photo({key:'face_pre',x:x0,y:y+60,w,h,at:400,dir:'u',dur:1500,id:'portrait'}));
+ pill(x0+30,y+60+h-90,168,'Before',2000); pill(x0+w+gap+30,y+60+h-90,148,'After',3000);}
+
+/* thanks */
+slide('thanks','Thank everyone and open for questions.',{amb:'face_post'});
+add(txt('Thank you',160,330,1600,{ff:'serif',size:220,al:'center',fx:'mask',lh:1,at:400}));
+add(rule(900,640,120,{col:COc,h:3,at:1500}));
+add(txt('[Questions?]',160,684,1600,{ff:'serif',size:50,col:MIDc,it:true,al:'center',at:1700}));
+}
+
+boot();
+</script></body></html>
